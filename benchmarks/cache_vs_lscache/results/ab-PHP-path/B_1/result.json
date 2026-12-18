@@ -1,0 +1,101 @@
+{
+  "schema": "rphp-bench-cache-vs-lscache-v2",
+  "started_utc": "2026-10-21T05:55:34.674459+00:00",
+  "path": "/bench_cache.php",
+  "keep_alive": true,
+  "client_procs": 4,
+  "ols_body_matches_rphp": true,
+  "ols_cache_state": {
+    "first": "hit",
+    "second": "hit"
+  },
+  "results": {
+    "sequential": {
+      "ols-lscache": {
+        "mode": "ols-lscache",
+        "attempted": 2000,
+        "ok": 2000,
+        "failed": 0,
+        "wall_s": 0.755,
+        "median_ok_req_per_s": 2647.64,
+        "median_p50_ms": 0.341,
+        "median_p95_ms": 0.539,
+        "cache_states": {
+          "hit": 2000
+        }
+      },
+      "rphp-hit": {
+        "mode": "rphp-hit",
+        "attempted": 2000,
+        "ok": 2000,
+        "failed": 0,
+        "wall_s": 0.737,
+        "median_ok_req_per_s": 2712.03,
+        "median_p50_ms": 0.313,
+        "median_p95_ms": 0.592,
+        "cache_states": {
+          "HIT": 2000
+        }
+      },
+      "rphp-miss": {
+        "mode": "rphp-miss",
+        "attempted": 2000,
+        "ok": 2000,
+        "failed": 0,
+        "wall_s": 1.088,
+        "median_ok_req_per_s": 1837.4,
+        "median_p50_ms": 0.492,
+        "median_p95_ms": 0.834,
+        "cache_states": {
+          "(none)": 2000
+        }
+      },
+      "_client_ceiling_req_s": null,
+      "_client_procs": 1
+    },
+    "concurrent": {
+      "ols-lscache": {
+        "mode": "ols-lscache",
+        "attempted": 8000,
+        "ok": 8000,
+        "failed": 0,
+        "wall_s": 0.753,
+        "median_ok_req_per_s": 10626.19,
+        "median_p50_ms": 0.607,
+        "median_p95_ms": 1.214,
+        "cache_states": {
+          "hit": 8000
+        }
+      },
+      "rphp-hit": {
+        "mode": "rphp-hit",
+        "attempted": 8000,
+        "ok": 8000,
+        "failed": 0,
+        "wall_s": 0.62,
+        "median_ok_req_per_s": 12911.79,
+        "median_p50_ms": 0.525,
+        "median_p95_ms": 0.965,
+        "cache_states": {
+          "HIT": 8000
+        }
+      },
+      "rphp-miss": {
+        "mode": "rphp-miss",
+        "attempted": 8000,
+        "ok": 8000,
+        "failed": 0,
+        "wall_s": 1.094,
+        "median_ok_req_per_s": 7314.03,
+        "median_p50_ms": 0.991,
+        "median_p95_ms": 1.49,
+        "cache_states": {
+          "(none)": 8000
+        }
+      },
+      "_client_ceiling_req_s": null,
+      "_client_procs": 4
+    }
+  },
+  "finished_utc": "2026-10-21T05:55:40.456707+00:00"
+}

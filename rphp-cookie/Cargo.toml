@@ -1,0 +1,12 @@
+[package]
+name = "rphp-cookie"
+license = "Apache-2.0"
+version = "0.1.0"
+edition = "2024"
+description = "LSAPI cookie parser (offline, rphp)"
+
+[lib]
+name = "rphp_cookie"
+path = "src/lib.rs"
+
+[dependencies]

@@ -1,0 +1,21 @@
+[package]
+name = "r-php"
+license = "Apache-2.0"
+version = "0.1.0"
+edition = "2021"
+# Package name is `r-php` (the engine). The original prototype at
+# ../archive/php-engine-prototype is excluded from the workspace and kept
+# only as evidence. See src/lib.rs "Directory isolation".
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rphp-ipc = { path = "../rphp-ipc" }
+
+[[bin]]
+name = "rphp-worker"
+path = "src/bin/worker.rs"
+
+[build-dependencies]
+cc = "1"

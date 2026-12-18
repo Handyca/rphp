@@ -1,0 +1,307 @@
+{
+  "argv": [
+    "benchmarks/cache_vs_lscache/async_http_probe.py",
+    "--prime-idle",
+    "--timeout",
+    "5",
+    "--worker-pool-size",
+    "32",
+    "--opcache-primer",
+    "--cache",
+    "--json-out",
+    "/tmp/opencode/rphp-async-cache-fix/10k-final.json"
+  ],
+  "cpu": {
+    "clock_ticks_per_s": 100,
+    "percent_of_one_core": 363.7295175588423,
+    "tree_cpu_s": 2.06,
+    "us_per_ok": 515.0
+  },
+  "fixture": {
+    "docroot": "/var/www/vhosts/universe-reverse/ols-live/Example/html",
+    "expect_prefix": "BENCH-CACHE-BODY-V1",
+    "file": "/var/www/vhosts/universe-reverse/ols-live/Example/html/bench_cache.php",
+    "path": "/bench_cache.php"
+  },
+  "idle": {
+    "aborted_early": false,
+    "accepted": 10000,
+    "client_held_after_liveness": 10000,
+    "connect_seconds": 1.5243501489821938,
+    "failed": 0,
+    "failure_examples": [],
+    "failure_reasons": {},
+    "fd_delta_main": 10000,
+    "fd_limit": {
+      "hard": 1048576,
+      "needed": 10256,
+      "soft_after": 1048576,
+      "soft_before": 1048576
+    },
+    "hard_failures": 0,
+    "held_after_prime": 10000,
+    "liveness": {
+      "bad": 0,
+      "closed": 0,
+      "ok": 16,
+      "sampled": 16,
+      "timeout": 0
+    },
+    "main_rss_delta_kb": 23364,
+    "main_rss_per_conn_kb": 2.3364,
+    "main_threads_delta": 50,
+    "mode": "primed-keep-alive",
+    "ok": true,
+    "phase_seconds": 4.179865670999789,
+    "prime": {
+      "attempted": 10000,
+      "batch_size": 64,
+      "elapsed_s": 2.529353561001244,
+      "failed": 0,
+      "failure_examples": [],
+      "failure_reasons": {},
+      "http_status": {
+        "200": 10000
+      },
+      "primed": 10000,
+      "requested": 10000
+    },
+    "prime_failures": 0,
+    "requested": 10000,
+    "retention_gap": 0,
+    "retention_note": null,
+    "rss_delta_kb": 23364,
+    "rss_per_conn_kb": 2.3364,
+    "stats_after": {
+      "cpu_ticks": 499,
+      "fds": 10040,
+      "pid": 36461,
+      "rss_kb": 32824,
+      "threads": 65,
+      "tree_fds": 10171,
+      "tree_processes": 34,
+      "tree_rss_kb": 301916,
+      "tree_threads": 98,
+      "vm_kb": 4369548
+    },
+    "stats_before": {
+      "cpu_ticks": 10,
+      "fds": 40,
+      "pid": 36461,
+      "rss_kb": 9460,
+      "threads": 15,
+      "tree_fds": 171,
+      "tree_processes": 34,
+      "tree_rss_kb": 278552,
+      "tree_threads": 48,
+      "vm_kb": 968296
+    },
+    "threads_delta": 50,
+    "tree_rss_delta_kb": 23364,
+    "tree_rss_per_conn_kb": 2.3364
+  },
+  "idle_ok": true,
+  "load": {
+    "conns": 4,
+    "failure_events": 0,
+    "logical_requests": 4000,
+    "ok": true,
+    "per_process": [
+      {
+        "failures": 0,
+        "index": 0,
+        "note": "",
+        "ok": 500,
+        "pid": 36599,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 1,
+        "note": "",
+        "ok": 500,
+        "pid": 36600,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 2,
+        "note": "",
+        "ok": 500,
+        "pid": 36601,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 3,
+        "note": "",
+        "ok": 500,
+        "pid": 36602,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 4,
+        "note": "",
+        "ok": 500,
+        "pid": 36603,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 5,
+        "note": "",
+        "ok": 500,
+        "pid": 36604,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 6,
+        "note": "",
+        "ok": 500,
+        "pid": 36605,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "failures": 0,
+        "index": 7,
+        "note": "",
+        "ok": 500,
+        "pid": 36606,
+        "responses_read": 500,
+        "returncode": 0,
+        "stderr": ""
+      }
+    ],
+    "procs": 8,
+    "reconnect": true,
+    "requests_per_conn": 125,
+    "server_exited_during_load": false,
+    "server_fd_delta": 0,
+    "stats": {
+      "attempts": 4000,
+      "body_errors": 0,
+      "connect_errors": 0,
+      "connections_opened": 32,
+      "http_status": {},
+      "internal_errors": 0,
+      "latency_ms_max": 8.629812999970454,
+      "latency_ms_sum": 10028.617550019135,
+      "ok": 4000,
+      "other_errors": 0,
+      "premature_close": 0,
+      "responses_read": 4000,
+      "retries": 0,
+      "server_close": 0,
+      "shortfall": 0,
+      "timeouts": 0
+    },
+    "stats_after": {
+      "cpu_ticks": 705,
+      "fds": 10040,
+      "pid": 36461,
+      "rss_kb": 39488,
+      "threads": 65,
+      "tree_fds": 10171,
+      "tree_processes": 34,
+      "tree_rss_kb": 308708,
+      "tree_threads": 98,
+      "vm_kb": 4370264
+    },
+    "stats_before": {
+      "cpu_ticks": 499,
+      "fds": 10040,
+      "pid": 36461,
+      "rss_kb": 32824,
+      "threads": 65,
+      "tree_fds": 10171,
+      "tree_processes": 34,
+      "tree_rss_kb": 301916,
+      "tree_threads": 98,
+      "vm_kb": 4369548
+    },
+    "throughput_attempt_rps": 7062.709078812472,
+    "throughput_ok_rps": 7062.709078812472,
+    "throughput_response_rps": 7062.709078812472,
+    "timed_out": false,
+    "wall_s": 0.5663549149999199
+  },
+  "load_ok": true,
+  "php_preflight": {
+    "attempts": 1,
+    "body_prefix": "BENCH-CACHE-BODY-V1",
+    "latency_ms": 48.20498500021131,
+    "status": 200
+  },
+  "profile": "full",
+  "result": "ok",
+  "schema": "rphp-async-http-probe-v1",
+  "server": {
+    "async_workers": null,
+    "backend": "worker-pool",
+    "binary": "/var/www/vhosts/universe-reverse/rphp/target/release/examples/serve_async",
+    "bind": "127.0.0.1:19470",
+    "blocking_threads": null,
+    "cache": true,
+    "extra_env_keys": [],
+    "max_conns": 10096,
+    "max_conns_explicit": false,
+    "pid": 36461,
+    "worker_bin": "/var/www/vhosts/universe-reverse/rphp/target/release/rphp-worker",
+    "worker_pool_size": 32
+  },
+  "startup": {
+    "baseline": {
+      "cpu_ticks": 0,
+      "fds": 7,
+      "pid": 36461,
+      "rss_kb": 8772,
+      "threads": 7,
+      "tree_fds": 7,
+      "tree_processes": 1,
+      "tree_rss_kb": 8772,
+      "tree_threads": 7,
+      "vm_kb": 427496
+    },
+    "healthz_seconds": 0.05519607099995483
+  },
+  "timestamp_utc": "2026-10-27T02:09:23.997491+00:00",
+  "warmup": {
+    "failure_events": 0,
+    "logical_requests": 128,
+    "stats": {
+      "attempts": 128,
+      "body_errors": 0,
+      "connect_errors": 0,
+      "connections_opened": 32,
+      "http_status": {},
+      "internal_errors": 0,
+      "latency_ms_max": 5.731573000048229,
+      "latency_ms_sum": 293.89392000121006,
+      "ok": 128,
+      "other_errors": 0,
+      "premature_close": 0,
+      "responses_read": 128,
+      "retries": 0,
+      "server_close": 0,
+      "shortfall": 0,
+      "timeouts": 0
+    },
+    "wall_s": 0.23914974400031497
+  }
+}

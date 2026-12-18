@@ -1,0 +1,5 @@
+[workspace]
+members = ["rphp-cookie", "rphp-lsapi", "rphp-supervisor", "rphp-server", "php-engine", "rphp-ipc"]
+# Archived prototype retained as evidence, not built by this workspace.
+exclude = ["archive/php-engine-prototype"]
+resolver = "2"

@@ -1,0 +1,14 @@
+round=1 case=before req_s=10023 front_cpu_us=275.8333333333333
+round=1 case=after req_s=24022 front_cpu_us=45.83333333333332
+round=1 case=ols req_s=18946 front_cpu_us=None
+round=2 case=ols req_s=23448 front_cpu_us=None
+round=2 case=after req_s=24346 front_cpu_us=46.666666666666664
+round=2 case=before req_s=8692 front_cpu_us=320.83333333333337
+round=3 case=before req_s=8211 front_cpu_us=337.49999999999994
+round=3 case=after req_s=23030 front_cpu_us=46.66666666666667
+round=3 case=ols req_s=14462 front_cpu_us=None
+before: median=8692 req/s cpu_us=320.83333333333337 rounds=[10023.157402631947, 8692.16423515675, 8211.012713708558]
+after: median=24022 req/s cpu_us=46.666666666666664 rounds=[24022.349961996366, 24345.962258889565, 23029.556460940934]
+ols: median=18946 req/s cpu_us=None rounds=[18946.287116557985, 23448.414687470377, 14462.014367125485]
+after/before=2.764
+after/ols=1.268

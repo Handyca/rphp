@@ -1,0 +1,600 @@
+{
+  "aggregate": {
+    "concurrent": {
+      "comparison": {
+        "speedup_median_ok_rps_embed_over_lsapi": 2.02,
+        "valid_comparison": true
+      },
+      "embed": {
+        "attempted": 6000,
+        "failed": 0,
+        "failures_by_kind": {},
+        "median_ok_req_per_s": 1181.08,
+        "median_p50_ms": 6.609,
+        "median_p95_ms": 9.89,
+        "ok": 6000,
+        "rounds": 3
+      },
+      "lsapi": {
+        "attempted": 6000,
+        "failed": 0,
+        "failures_by_kind": {},
+        "median_ok_req_per_s": 584.79,
+        "median_p50_ms": 8.317,
+        "median_p95_ms": 30.356,
+        "ok": 6000,
+        "rounds": 3
+      }
+    },
+    "sequential": {
+      "comparison": {
+        "speedup_median_ok_rps_embed_over_lsapi": 1.758,
+        "valid_comparison": true
+      },
+      "embed": {
+        "attempted": 1500,
+        "failed": 0,
+        "failures_by_kind": {},
+        "median_ok_req_per_s": 861.04,
+        "median_p50_ms": 0.904,
+        "median_p95_ms": 1.846,
+        "ok": 1500,
+        "rounds": 3
+      },
+      "lsapi": {
+        "attempted": 1500,
+        "failed": 0,
+        "failures_by_kind": {},
+        "median_ok_req_per_s": 489.78,
+        "median_p50_ms": 1.935,
+        "median_p95_ms": 2.654,
+        "ok": 1500,
+        "rounds": 3
+      }
+    }
+  },
+  "baseline": {
+    "reference_len": 96,
+    "reference_sha256": "c546c1dd1430bfdc41540be8386bd5eb102b7b8bf2c3e8d5ed6e2f00fb54fd04",
+    "reference_text": "HTTP_COOKIE=[session=bench]\n_COOKIE={\"session\":\"bench\"}\nlitespeed_role values seen by PHP: null\n"
+  },
+  "caveats": [
+    "LSAPI baseline replays a captured lsphp packet (fixed script, fixed docroot, fixed header shape); the embed path runs the real script per request.",
+    "The LSAPI bridge only carries requests of the captured shape (Host length and header order); the shared request uses Host: x, Connection, Cookie last.",
+    "Embed response headers differ from LSAPI (no X-Powered-By, expose_php=0). Only status and body bytes are asserted.",
+    "LSAPI holds a server-side mutex across dispatch, and the embed runtime is one NTS thread: both serialize requests. Concurrency is not parallel PHP.",
+    "Loopback client on the same host: client CPU and kernel TCP costs are included in both modes; this is not a production or network benchmark.",
+    "No claim covers UDS overhead in isolation."
+  ],
+  "cleanup": [
+    {
+      "children_left_after_serve_exit": [
+        38847
+      ],
+      "children_seen": [
+        {
+          "cmdline": "lsphp",
+          "pgrp": 38847,
+          "pid": 38847,
+          "starttime": 789255
+        }
+      ],
+      "children_seen_before_stop": 1,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [
+        38847
+      ],
+      "mode": "lsapi",
+      "port": 44035,
+      "round": 1,
+      "serve_forced_kill": false,
+      "serve_pid": 38829,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [],
+      "children_seen": [],
+      "children_seen_before_stop": 0,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [],
+      "mode": "embed",
+      "port": 54959,
+      "round": 1,
+      "serve_forced_kill": false,
+      "serve_pid": 41411,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [],
+      "children_seen": [],
+      "children_seen_before_stop": 0,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [],
+      "mode": "embed",
+      "port": 41453,
+      "round": 2,
+      "serve_forced_kill": false,
+      "serve_pid": 41438,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [
+        41484
+      ],
+      "children_seen": [
+        {
+          "cmdline": "lsphp",
+          "pgrp": 41484,
+          "pid": 41484,
+          "starttime": 790334
+        }
+      ],
+      "children_seen_before_stop": 1,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [
+        41484
+      ],
+      "mode": "lsapi",
+      "port": 52631,
+      "round": 2,
+      "serve_forced_kill": false,
+      "serve_pid": 41466,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [
+        44061
+      ],
+      "children_seen": [
+        {
+          "cmdline": "lsphp",
+          "pgrp": 44061,
+          "pid": 44061,
+          "starttime": 790842
+        }
+      ],
+      "children_seen_before_stop": 1,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [
+        44061
+      ],
+      "mode": "lsapi",
+      "port": 37953,
+      "round": 3,
+      "serve_forced_kill": false,
+      "serve_pid": 44043,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [],
+      "children_seen": [],
+      "children_seen_before_stop": 0,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [],
+      "mode": "embed",
+      "port": 40019,
+      "round": 3,
+      "serve_forced_kill": false,
+      "serve_pid": 46620,
+      "serve_rc": 0
+    },
+    {
+      "children_left_after_serve_exit": [],
+      "children_seen": [],
+      "children_seen_before_stop": 0,
+      "children_still_alive_after_cleanup": [],
+      "children_terminated_by_harness": [],
+      "mode": "embed",
+      "port": 45313,
+      "round": "memory",
+      "serve_forced_kill": false,
+      "serve_pid": 46647,
+      "serve_rc": 0
+    }
+  ],
+  "config": {
+    "concurrent_total": 2000,
+    "concurrent_workers": 8,
+    "docroot": "/var/www/vhosts/universe-reverse/ols-live/Example/html",
+    "envdump_sha256": "2a548d9a86d0d774842f148a43ec21748de103165b548ceda3c772744fd1ca1f",
+    "fixture": "/var/www/vhosts/universe-reverse/ols-live/req-1834.bin",
+    "fixture_sha256": "4cde2a6fb089949f704e12196e86001bea800a7fea9c02abdf57bd5118676691",
+    "forbidden_ports_never_used": [
+      80,
+      18088
+    ],
+    "lsphp_bin": "/var/www/vhosts/universe-reverse/php-lsapi/install/bin/lsphp",
+    "out_dir": "/var/www/vhosts/universe-reverse/rphp/benchmarks/embed_vs_lsapi/results/20261021T032335Z",
+    "request_bytes": "GET /envdump.php HTTP/1.1\r\nHost: x\r\nConnection: close\r\nCookie: session=bench\r\n\r\n",
+    "rounds": 3,
+    "run_dir": "/tmp/opencode/bench/run-20261021T032335Z",
+    "sequential_requests": 500,
+    "serve_bin": "/var/www/vhosts/universe-reverse/rphp/target/release/examples/serve",
+    "warmup_requests": 50
+  },
+  "finished_utc": "2026-10-21T03:24:06+00:00",
+  "leftover_children_of_harness": [],
+  "machine": {
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)",
+    "cpu_count": 16,
+    "cpu_model": "AMD Ryzen AI 7 350 w/ Radeon 860M",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "mem_total": "MemTotal:        8031896 kB",
+    "php_embedded_build_version": "8.3.31 cli",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)",
+    "serve_binary_sha256": "d04b8d292705ccebefdda0def86c7ceae20324c272d19950428d34dad1259af9"
+  },
+  "memory_run": {
+    "failure_samples": [],
+    "port": 45313,
+    "requested": 10000,
+    "rss_samples": [
+      {
+        "rss_kb": 8200,
+        "stage": "start"
+      },
+      {
+        "rss_kb": 15944,
+        "stage": "after_warmup"
+      },
+      {
+        "requests_done": 1000,
+        "rss_kb": 16068
+      },
+      {
+        "requests_done": 2000,
+        "rss_kb": 16096
+      },
+      {
+        "requests_done": 3000,
+        "rss_kb": 16120
+      },
+      {
+        "requests_done": 4000,
+        "rss_kb": 16144
+      },
+      {
+        "requests_done": 5000,
+        "rss_kb": 16148
+      },
+      {
+        "requests_done": 6000,
+        "rss_kb": 16148
+      },
+      {
+        "requests_done": 7000,
+        "rss_kb": 16148
+      },
+      {
+        "requests_done": 8000,
+        "rss_kb": 16152
+      },
+      {
+        "requests_done": 9000,
+        "rss_kb": 16152
+      },
+      {
+        "requests_done": 10000,
+        "rss_kb": 16156
+      },
+      {
+        "rss_kb": 16156,
+        "stage": "end"
+      }
+    ],
+    "run": {
+      "attempted": 10000,
+      "attempted_req_per_s": 1431.34,
+      "failed": 0,
+      "failures_by_kind": {},
+      "latency_ms_all_attempts": {
+        "max": 8.13,
+        "mean": 0.677,
+        "p50": 0.647,
+        "p95": 0.9,
+        "p99": 1.173
+      },
+      "ok": 10000,
+      "ok_req_per_s": 1431.34,
+      "success_rate": 1.0,
+      "wall_s": 6.986481
+    },
+    "sample_every": 1000,
+    "warmup": {
+      "failure_total": 0,
+      "failures": {},
+      "requests": 50
+    }
+  },
+  "rounds": [
+    {
+      "modes": {
+        "embed": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 1161.38,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 18.301,
+              "mean": 6.812,
+              "p50": 6.753,
+              "p95": 9.943,
+              "p99": 12.036
+            },
+            "ok": 2000,
+            "ok_req_per_s": 1161.38,
+            "success_rate": 1.0,
+            "wall_s": 1.722089,
+            "workers": 8
+          },
+          "port": 54959,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 861.04,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 10.867,
+              "mean": 1.13,
+              "p50": 0.904,
+              "p95": 1.846,
+              "p99": 2.163
+            },
+            "ok": 500,
+            "ok_req_per_s": 861.04,
+            "success_rate": 1.0,
+            "wall_s": 0.580693
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        },
+        "lsapi": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 592.08,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 375.384,
+              "mean": 13.382,
+              "p50": 8.212,
+              "p95": 24.832,
+              "p99": 165.638
+            },
+            "ok": 2000,
+            "ok_req_per_s": 592.08,
+            "success_rate": 1.0,
+            "wall_s": 3.377913,
+            "workers": 8
+          },
+          "port": 44035,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 489.78,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 11.73,
+              "mean": 2.02,
+              "p50": 1.924,
+              "p95": 2.654,
+              "p99": 3.583
+            },
+            "ok": 500,
+            "ok_req_per_s": 489.78,
+            "success_rate": 1.0,
+            "wall_s": 1.020873
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        }
+      },
+      "order": [
+        "lsapi",
+        "embed"
+      ],
+      "round": 1
+    },
+    {
+      "modes": {
+        "embed": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 1181.08,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 26.334,
+              "mean": 6.702,
+              "p50": 6.609,
+              "p95": 9.89,
+              "p99": 12.382
+            },
+            "ok": 2000,
+            "ok_req_per_s": 1181.08,
+            "success_rate": 1.0,
+            "wall_s": 1.693367,
+            "workers": 8
+          },
+          "port": 41453,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 664.18,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 3.273,
+              "mean": 1.46,
+              "p50": 1.408,
+              "p95": 1.896,
+              "p99": 2.476
+            },
+            "ok": 500,
+            "ok_req_per_s": 664.18,
+            "success_rate": 1.0,
+            "wall_s": 0.752813
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        },
+        "lsapi": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 582.2,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 422.011,
+              "mean": 13.666,
+              "p50": 8.317,
+              "p95": 30.356,
+              "p99": 146.148
+            },
+            "ok": 2000,
+            "ok_req_per_s": 582.2,
+            "success_rate": 1.0,
+            "wall_s": 3.435244,
+            "workers": 8
+          },
+          "port": 52631,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 462.29,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 8.754,
+              "mean": 2.138,
+              "p50": 2.027,
+              "p95": 2.807,
+              "p99": 3.735
+            },
+            "ok": 500,
+            "ok_req_per_s": 462.29,
+            "success_rate": 1.0,
+            "wall_s": 1.081574
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        }
+      },
+      "order": [
+        "embed",
+        "lsapi"
+      ],
+      "round": 2
+    },
+    {
+      "modes": {
+        "embed": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 1287.6,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 21.148,
+              "mean": 6.143,
+              "p50": 6.103,
+              "p95": 9.268,
+              "p99": 11.453
+            },
+            "ok": 2000,
+            "ok_req_per_s": 1287.6,
+            "success_rate": 1.0,
+            "wall_s": 1.553275,
+            "workers": 8
+          },
+          "port": 40019,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 1413.05,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 2.252,
+              "mean": 0.688,
+              "p50": 0.648,
+              "p95": 0.942,
+              "p99": 1.229
+            },
+            "ok": 500,
+            "ok_req_per_s": 1413.05,
+            "success_rate": 1.0,
+            "wall_s": 0.353843
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        },
+        "lsapi": {
+          "concurrent": {
+            "attempted": 2000,
+            "attempted_req_per_s": 584.79,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 235.458,
+              "mean": 13.594,
+              "p50": 8.44,
+              "p95": 37.104,
+              "p99": 118.904
+            },
+            "ok": 2000,
+            "ok_req_per_s": 584.79,
+            "success_rate": 1.0,
+            "wall_s": 3.420045,
+            "workers": 8
+          },
+          "port": 37953,
+          "sequential": {
+            "attempted": 500,
+            "attempted_req_per_s": 492.25,
+            "failed": 0,
+            "failures_by_kind": {},
+            "latency_ms_all_attempts": {
+              "max": 4.878,
+              "mean": 2.007,
+              "p50": 1.935,
+              "p95": 2.627,
+              "p99": 3.201
+            },
+            "ok": 500,
+            "ok_req_per_s": 492.25,
+            "success_rate": 1.0,
+            "wall_s": 1.015751
+          },
+          "warmup": {
+            "failure_total": 0,
+            "failures": {},
+            "requests": 50
+          }
+        }
+      },
+      "order": [
+        "lsapi",
+        "embed"
+      ],
+      "round": 3
+    }
+  ],
+  "schema": "rphp-bench-embed-vs-lsapi-v1",
+  "started_utc": "2026-10-21T03:23:35+00:00"
+}

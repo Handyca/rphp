@@ -1,0 +1,73 @@
+[package]
+name = "rphp-server"
+license = "Apache-2.0"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "rphp_server"
+path = "src/lib.rs"
+
+[features]
+default = []
+# Embedded PHP runtime (r-php, libphp embed SAPI). Off by default; without it
+# RPHP_PHP_EMBED / php_embed requests fail closed with 503.
+php-embed = ["dep:r-php"]
+worker-pool = ["dep:rphp-ipc"]
+compression = ["dep:flate2"]
+# Regex-backed rewrite rules (`~` patterns in ServerConfig::rewrite_rules /
+# RPHP_REWRITE_RULES). Without it, exact and prefix rules still apply and
+# regex rules are silently skipped.
+rewrites = ["dep:regex"]
+# Async HTTP/1.1 front server foundation (Tokio). Separate code path from the
+# blocking thread-pool server (which stays the default); see src/async_http.rs.
+async-http = ["dep:tokio"]
+# Async HTTP/2 front server (h2) on top of the async foundation. Separate code
+# path; every request stream dispatches to the same sync handlers as the other
+# fronts (via spawn_blocking). ALPN (TLS acceptor) selects `h2` and hands the
+# decrypted stream to http2::handle_http2_io; see src/http2.rs.
+http2 = ["dep:h2", "dep:http", "dep:bytes", "async-http"]
+# TLS termination for the async HTTP/1.1 front (rustls/ring). ALPN offers h2
+# when the `http2` feature is also enabled.
+async-tls = ["dep:tokio-rustls", "async-http"]
+# QUIC transport foundation (quinn) on top of the async foundation. Binds a
+# QUIC endpoint with rustls TLS (ring provider) loading certs/keys from PEM
+# and echoes bidirectional streams: the transport layer HTTP/3 would run on.
+# HTTP/3 framing itself is deferred (the h3 crate is not in the offline
+# registry); see src/quic.rs.
+quic = ["dep:quinn", "async-http"]
+http3 = ["dep:quinn", "dep:h3", "dep:h3-quinn", "dep:http", "dep:bytes", "async-http", "quic"]
+
+[dependencies]
+openssl = "0.10.81"
+crossbeam-channel = "0.5"
+socket2 = { version = "0.6", features = ["all"] }
+libc = "0.2"
+rphp-cookie = { path = "../rphp-cookie" }
+rphp-lsapi = { path = "../rphp-lsapi" }
+rphp-supervisor = { path = "../rphp-supervisor" }
+r-php = { path = "../php-engine", optional = true }
+rphp-ipc = { path = "../rphp-ipc", optional = true }
+flate2 = { version = "1.1", optional = true }
+regex = { version = "1", optional = true }
+tokio = { version = "1.52", optional = true, features = ["rt", "rt-multi-thread", "net", "io-util", "time", "sync"] }
+h2 = { version = "0.4.14", optional = true }
+http = { version = "1", optional = true }
+bytes = { version = "1", optional = true }
+# QUIC transport (feature `quic`). ring crypto (not aws-lc-rs, which needs a
+# C++ toolchain at build time); tokio runtime to match `async-http`.
+quinn = { version = "0.11", optional = true, default-features = false, features = ["log", "runtime-tokio", "rustls-ring"] }
+tokio-rustls = { version = "0.26", optional = true, default-features = false, features = ["ring", "tls12", "logging"] }
+h3 = { version = "0.0.8", optional = true }
+h3-quinn = { version = "0.0.10", optional = true }
+
+[[example]]
+name = "ipc_cost"
+required-features = ["worker-pool"]
+
+[[example]]
+name = "serve_http2"
+required-features = ["http2"]
+[[example]]
+name = "serve_http3"
+required-features = ["http3"]

@@ -1,0 +1,3 @@
+Superseded: this run used a harness whose LSAPI child ownership check matched
+on cmdline, which lsphp overwrites. Measurements are unaffected, but its cleanup
+records are FALSE NEGATIVES (3 lsphp children were left orphaned). Use 20261019T072748Z.

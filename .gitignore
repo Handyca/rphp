@@ -1,0 +1,8 @@
+/target
+/.slim/deepwork/
+# Benchmark helper binaries built on demand by the harness (the harness
+# rebuilds them from the sibling .rs source when they are missing).
+benchmarks/cache_vs_lscache/noop_responder
+__pycache__/
+*.pyc
+RELOCATED.md

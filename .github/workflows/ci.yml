@@ -1,0 +1,24 @@
+name: rphp ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --workspace
+      - run: cargo clippy --workspace -- -D warnings
+      - run: cargo deny check 2>/dev/null || true
+  load-gate:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: front throughput gate
+        run: |
+          cargo run --release -p rphp-server --example bench > /tmp/bench.out 2>/dev/null
+          grep -E "concurrent8x250" /tmp/bench.out
+          thr=$(grep -oE "concurrent8x250: [0-9]+/[0-9]+ .* = [0-9]+" /tmp/bench.out | grep -oE "= [0-9]+" | grep -oE "[0-9]+")
+          echo "measured=${thr} req/s (gate: >= 5000)"
+          test "$thr" -ge 5000
